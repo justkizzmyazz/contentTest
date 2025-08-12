@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+
+<html lang="my">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Burmese Content Creator</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+
+        body {
+
+            font-family: 'Inter', sans-serif;
+
+            background: linear-gradient(to right, #6dd5ed, #2193b0); /* Gradient background */
+
+            color: #333; /* Default text color */
+
+        }
+
+        .container {
+
+            max-width: 900px;
+
+            margin: 2rem auto;
+
+            padding: 2.5rem; /* Increased padding */
+
+            background-color: #ffffff;
+
+            border-radius: 18px; /* More rounded corners */
+
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2); /* Enhanced shadow */
+
+        }
+
+        label {
+
+            display: block;
+
+            margin-bottom: 0.6rem;
+
+            font-weight: 600;
+
+            color: #2c3e50; /* Darker label color */
+
+        }
+
+        input, select, textarea {
+
+            width: 100%;
+
+            padding: 0.9rem; /* Increased padding */
+
+            margin-bottom: 1.5rem; /* Increased margin */
+
+            border: 1px solid #a8dadc; /* Lighter, more appealing border */
+
+            border-radius: 10px; /* More rounded input fields */
+
+            box-sizing: border-box;
+
+            font-size: 1.05rem; /* Slightly larger font */
+
+            color: #333;
+
+            background-color: #f1faee; /* Light background for inputs */
+
+        }
+
+        textarea {
+
+            min-height: 120px; /* Slightly taller textarea */
+
+            resize: vertical;
+
+        }
+
+        button {
+
+            background: linear-gradient(to right, #4CAF50, #8BC34A); /* Green gradient button */
+
+            color: white;
+
+            padding: 1rem 1.8rem; /* Larger padding */
+
+            border: none;
+
+            border-radius: 10px; /* Rounded button */
+
+            cursor: pointer;
+
+            font-size: 1.2rem; /* Larger font */
+
+            font-weight: 700; /* Bolder text */
+
+            transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
+
+            width: 100%;
+
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15); /* Button shadow */
+
+        }
+
+        button:hover {
+
+            background: linear-gradient(to right, #8BC34A, #4CAF50); /* Reverse gradient on hover */
+
+            transform: translateY(-3px); /* More pronounced lift effect */
+
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.25);
+
+        }
+
+        button:active {
+
+            transform: translateY(0);
+
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+
+        }
+
+        .loading-indicator {
+
+            display: none;
+
+            text-align: center;
+
+            margin-top: 1.5rem;
+
+            font-size: 1.1rem;
+
+            color: #2193b0; /* Color matching background */
+
+            font-weight: 600;
+
+        }
+
+        .generated-content-box {
+
+            background-color: #e0f2f7; /* Light blue background for content box */
+
+            border: 1px solid #b3e5fc; /* Matching border */
+
+            border-radius: 12px;
+
+            padding: 2rem;
+
+            margin-top: 2.5rem;
+
+            white-space: pre-wrap;
+
+            word-wrap: break-word;
+
+            min-height: 180px; /* Taller content box */
+
+            color: #2c3e50;
+
+            line-height: 1.7; /* Increased line height for readability */
+
+            font-size: 1.05rem;
+
+            box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.05); /* Inner shadow */
+
+        }
+
+        .section-title {
+
+            font-size: 1.8rem; /* Larger title */
+
+            font-weight: 800; /* Bolder title */
+
+            color: #1a4d6e; /* Darker blue for title */
+
+            margin-bottom: 2rem; /* More space below title */
+
+            text-align: center;
+
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1); /* Subtle text shadow */
+
+        }
+
+        .footer {
+
+            text-align: center;
+
+            margin-top: 3rem;
+
+            padding-top: 1.5rem;
+
+            border-top: 1px solid #cceeff; /* Light blue border at top */
+
+            color: #1a4d6e;
+
+            font-size: 0.95rem;
+
+        }
+
+        .footer a {
+
+            color: #1877f2; /* Facebook blue */
+
+            text-decoration: none;
+
+            font-weight: 600;
+
+            transition: color 0.3s ease;
+
+        }
+
+        .footer a:hover {
+
+            color: #0d5dd7;
+
+            text-decoration: underline;
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1 class="section-title">မြန်မာ Facebook Content ဖန်တီးသူ</h1>
+
+
+
+        <form id="contentForm">
+
+            <!-- ထုတ်ကုန်အမည်နှင့် ထုတ်ကုန်အမျိုးအစား -->
+
+            <div>
+
+                <label for="productName">ထုတ်ကုန်အမည်နှင့် ထုတ်ကုန်အမျိုးအစား</label>
+
+                <input type="text" id="productName" placeholder="ဥပမာ: XYZ ကော်ဖီ၊ အားဖြည့်အချိုရည်" required>
+
+            </div>
+
+
+
+            <!-- လေယူလေသိမ်း -->
+
+            <div>
+
+                <label for="toneOfVoice">လေယူလေသိမ်း</label>
+
+                <select id="toneOfVoice" required>
+
+                    <option value="informative">သတင်းအချက်အလက်ပေး</option>
+
+                    <option value="funny">ရယ်စရာကောင်း</option>
+
+                    <option value="friendly">ဖော်ရွေ</option>
+
+                    <option value="professional">ပရော်ဖက်ရှင်နယ်</option>
+
+                </select>
+
+            </div>
+
+
+
+            <!-- အသံ -->
+
+            <div>
+
+                <label for="tone">အသံ</label>
+
+                <select id="tone" required>
+
+                    <option value="male">အမျိုးသား</option>
+
+                    <option value="female">အမျိုးသမီး</option>
+
+                </select>
+
+            </div>
+
+
+
+            <!-- ပစ်မှတ်ပရိသတ် -->
+
+            <div>
+
+                <label for="targetAudience">ပစ်မှတ်ပရိသတ်</label>
+
+                <input type="text" id="targetAudience" placeholder="ဥပမာ: လူငယ်များ၊ မိဘများ၊ ကျောင်းသားများ" required>
+
+            </div>
+
+
+
+            <!-- အကြောင်းအရာမူကြမ်းစိတ်ကူး -->
+
+            <div>
+
+                <label for="contentIdea">အကြောင်းအရာမူကြမ်းစိတ်ကူး</label>
+
+                <textarea id="contentIdea" placeholder="ဥပမာ: ထုတ်ကုန်၏ ကောင်းကျိုးများကို ဖော်ပြပါ၊ ပရိုမိုးရှင်းအကြောင်း ကြော်ငြာပါ" required></textarea>
+
+            </div>
+
+
+
+            <!-- ကြွေးကြော်သံ -->
+
+            <div>
+
+                <label for="tagline">ကြွေးကြော်သံ (မဖြစ်မနေ မဟုတ်ပါ)</label>
+
+                <input type="text" id="tagline" placeholder="ဥပမာ: သင့်နေ့ရက်တိုင်းကို အားဖြည့်ပေးမည်!">
+
+            </div>
+
+
+
+            <!-- အကြောင်းအရာအရှည် -->
+
+            <div>
+
+                <label for="contentLength">အကြောင်းအရာအရှည်</label>
+
+                <select id="contentLength" required>
+
+                    <option value="super-short">အလွန်တို (၁-၂ ဝါကျ)</option>
+
+                    <option value="short">တို (၃-၅ ဝါကျ)</option>
+
+                    <option value="medium">အလယ်အလတ် (၆-၁၀ ဝါကျ)</option>
+
+                    <option value="long">ရှည် (၁၀ ဝါကျနှင့်အထက်)</option>
+
+                </select>
+
+            </div>
+
+
+
+            <button type="submit">Facebook အကြောင်းအရာ ဖန်တီးပါ</button>
+
+        </form>
+
+
+
+        <div id="loading" class="loading-indicator">ဖန်တီးနေသည်...</div>
+
+
+
+        <div class="mt-8">
+
+            <h2 class="text-xl font-bold text-gray-800 mb-4 text-center">ဖန်တီးထားသော Facebook အကြောင်းအရာ</h2>
+
+            <div id="generatedContent" class="generated-content-box">
+
+                <!-- Generated content will appear here -->
+
+                ဖန်တီးထားသော content များ ဤနေရာတွင် ပေါ်လာပါမည်။
+
+            </div>
+
+        </div>
+
+
+
+        <!-- New Footer Section -->
+
+        <div class="footer">
+
+            Created by : Burmese Ai <br>
+
+            <a href="https://www.facebook.com/BurmeseAiSharing" target="_blank">www.facebook.com/BurmeseAiSharing</a>
+
+        </div>
+
+    </div>
+
+
+
+    <script type="module">
+
+        // Firebase imports - Although not used in this specific implementation for storage,
+
+        // it's a standard include for Canvas environments.
+
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+
+        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+
+        import { getFirestore } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+
+
+        // Initialize Firebase (even if not directly used for data persistence in this simple app)
+
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+
+        const firebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : {};
+
+        let app, db, auth;
+
+
+
+        try {
+
+            app = initializeApp(firebaseConfig);
+
+            db = getFirestore(app);
+
+            auth = getAuth(app);
+
+
+
+            // Sign in anonymously or with custom token
+
+            const initialAuthToken = typeof __initial_auth_token !== 'undefined' ? __initial_auth_token : null;
+
+            if (initialAuthToken) {
+
+                signInWithCustomToken(auth, initialAuthToken)
+
+                    .then(() => console.log("Firebase signed in with custom token."))
+
+                    .catch((error) => console.error("Firebase custom token sign-in failed:", error));
+
+            } else {
+
+                signInAnonymously(auth)
+
+                    .then(() => console.log("Firebase signed in anonymously."))
+
+                    .catch((error) => console.error("Firebase anonymous sign-in failed:", error));
+
+            }
+
+        } catch (error) {
+
+            console.error("Firebase initialization failed:", error);
+
+        }
+
+
+
+        const form = document.getElementById('contentForm');
+
+        const loadingIndicator = document.getElementById('loading');
+
+        const generatedContentDiv = document.getElementById('generatedContent');
+
+
+
+        form.addEventListener('submit', async (event) => {
+
+            event.preventDefault(); // Prevent default form submission
+
+
+
+            loadingIndicator.style.display = 'block'; // Show loading indicator
+
+            generatedContentDiv.textContent = ''; // Clear previous content
+
+
+
+            const productName = document.getElementById('productName').value;
+
+            const toneOfVoice = document.getElementById('toneOfVoice').value;
+
+            const tone = document.getElementById('tone').value;
+
+            const targetAudience = document.getElementById('targetAudience').value;
+
+            const contentIdea = document.getElementById('contentIdea').value;
+
+            const tagline = document.getElementById('tagline').value;
+
+            const contentLength = document.getElementById('contentLength').value;
+
+
+
+            // Construct the prompt in Burmese
+
+            let prompt = `မြန်မာလို Facebook content တစ်ခုကို ရေးသားပေးပါ။\n`;
+
+            prompt += `ထုတ်ကုန်အမည်နှင့် အမျိုးအစား: ${productName}\n`;
+
+            prompt += `လေယူလေသိမ်း: `;
+
+            if (toneOfVoice === 'informative') prompt += `သတင်းအချက်အလက်ပေး\n`;
+
+            else if (toneOfVoice === 'funny') prompt += `ရယ်စရာကောင်း\n`;
+
+            else if (toneOfVoice === 'friendly') prompt += `ဖော်ရွေ\n`;
+
+            else if (toneOfVoice === 'professional') prompt += `ပရော်ဖက်ရှင်နယ်\n`;
+
+
+
+            prompt += `အသံ: `;
+
+            if (tone === 'male') prompt += `အမျိုးသား\n`;
+
+            else if (tone === 'female') prompt += `အမျိုးသမီး\n`;
+
+
+
+            prompt += `ပစ်မှတ်ပရိသတ်: ${targetAudience}\n`;
+
+            prompt += `အကြောင်းအရာမူကြမ်းစိတ်ကူး: ${contentIdea}\n`;
+
+            if (tagline) {
+
+                prompt += `ကြွေးကြော်သံ: ${tagline}\n`;
+
+            }
+
+            prompt += `အကြောင်းအရာအရှည်: `;
+
+            if (contentLength === 'super-short') prompt += `အလွန်တို (၁-၂ ဝါကျ)\n`;
+
+            else if (contentLength === 'short') prompt += `တို (၃-၅ ဝါကျ)\n`;
+
+            else if (contentLength === 'medium') prompt += `အလယ်အလတ် (၆-၁၀ ဝါကျ)\n`;
+
+            else if (contentLength === 'long') prompt += `ရှည် (၁၀ ဝါကျနှင့်အထက်)\n`;
+
+
+
+            prompt += `Facebook content ကို ယခုဖန်တီးပေးပါ။`;
+
+
+
+            console.log("Prompt sent to API:", prompt); // For debugging
+
+
+
+            let chatHistory = [];
+
+            chatHistory.push({ role: "user", parts: [{ text: prompt }] });
+
+            const payload = { contents: chatHistory };
+
+            const apiKey = ""; // Canvas will automatically provide it in runtime
+
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-05-20:generateContent?key=${apiKey}`;
+
+
+
+            let responseText = "အကြောင်းအရာ ဖန်တီး၍ မရပါ။ ကျေးဇူးပြု၍ ပြန်လည် ကြိုးစားပါ။"; // Default error message
+
+
+
+            // Exponential backoff for API calls
+
+            const MAX_RETRIES = 3;
+
+            let retries = 0;
+
+            let success = false;
+
+
+
+            while (retries < MAX_RETRIES && !success) {
+
+                try {
+
+                    const response = await fetch(apiUrl, {
+
+                        method: 'POST',
+
+                        headers: { 'Content-Type': 'application/json' },
+
+                        body: JSON.stringify(payload)
+
+                    });
+
+
+
+                    if (!response.ok) {
+
+                        const errorData = await response.json();
+
+                        console.error(`API Error: ${response.status} - ${JSON.stringify(errorData)}`);
+
+                        throw new Error(`HTTP error! status: ${response.status}`);
+
+                    }
+
+
+
+                    const result = await response.json();
+
+                    if (result.candidates && result.candidates.length > 0 &&
+
+                        result.candidates[0].content && result.candidates[0].content.parts &&
+
+                        result.candidates[0].content.parts.length > 0) {
+
+                        responseText = result.candidates[0].content.parts[0].text;
+
+                        success = true; // API call successful
+
+                    } else {
+
+                        console.error("Unexpected API response structure:", result);
+
+                        responseText = "အကြောင်းအရာ ဖန်တီး၍ မရပါ။ (တုံ့ပြန်မှုဖွဲ့စည်းပုံ အမှား) ကျေးဇူးပြု၍ ပြန်လည် ကြိုးစားပါ။";
+
+                    }
+
+                } catch (error) {
+
+                    console.error("Error generating content:", error);
+
+                    retries++;
+
+                    if (retries < MAX_RETRIES) {
+
+                        const delay = Math.pow(2, retries) * 1000; // Exponential delay
+
+                        await new Promise(res => setTimeout(res, delay));
+
+                        console.log(`Retrying API call... (Attempt ${retries + 1})`);
+
+                    } else {
+
+                        responseText = `အကြောင်းအရာ ဖန်တီး၍ မရပါ။ (${error.message}) ကျေးဇူးပြု၍ ပြန်လည် ကြိုးစားပါ။`;
+
+                    }
+
+                }
+
+            }
+
+
+
+            loadingIndicator.style.display = 'none'; // Hide loading indicator
+
+            generatedContentDiv.textContent = responseText; // Display generated content
+
+        });
+
+    </script>
+
+</body>
+
+</html>
